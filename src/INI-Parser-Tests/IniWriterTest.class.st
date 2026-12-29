@@ -67,3 +67,13 @@ IniWriterTest >> testWriteMultipleSections [
 			            crlf ].
 	self assert: s equals: expected
 ]
+
+{ #category : #tests }
+IniWriterTest >> testWriteParsedGlobalKeyValues [
+
+  | contents |
+  contents := 'zeta = 1<r><l>alpha = 2<r><l>mid = 3<r><l><r><l>[Section]<r><l>key = value<r><l><r><l>'
+                expandMacros.
+
+  self assert: ( IniWriter toString: ( IniReader on: contents readStream ) parse ) equals: contents
+]
